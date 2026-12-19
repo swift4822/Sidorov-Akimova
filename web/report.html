@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Take-Two · Игры и финансы</title>
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<header>
+ <div class="top wrapper">
+  <div class="brand">
+   <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+    <rect width="36" height="36" rx="10" fill="#3358d5"/>
+    <path d="M8 26V18L13 15V26ZM16 26V13L21 10V26ZM24 26V8L29 5V26Z" fill="white"/>
+    <path fill="#84efd6" d="M8 26V18L13 15V26Z"/>
+   </svg>Take-Two
+  </div>
+  <nav aria-label="Раздел отчёта">
+   <button data-tab="games" aria-pressed="true">Игры и серии</button>
+   <button data-tab="finance" aria-pressed="false">Финансы</button>
+   <button data-tab="launch" aria-pressed="false">Релизы</button>
+  </nav>
+  <button class="about" id="about">
+   <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 5.7v1.8"/></svg>
+   О данных
+  </button>
+ </div>
+</header>
+<main class="wrapper">
+ <p id="demo" hidden>Демонстрация · Игры и показатели вымышлены</p>
+ <noscript>Для просмотра графиков включите JavaScript или откройте файл analysis.csv.</noscript>
+ <div class="toolbar">
+  <div><h1 id="heading"></h1><p id="subtitle"></p></div>
+  <div class="filters" id="filters">
+   <select id="group" aria-label="Игра или серия"></select>
+   <select id="metric" aria-label="Финансовый показатель" hidden></select>
+   <select id="period" aria-label="Тип периода" hidden></select>
+   <select id="range" aria-label="Интервал графика">
+    <option value="0">За всё время</option><option value="5">За 5 лет</option>
+    <option value="3">За 3 года</option><option value="1">За год</option>
+   </select>
+  </div>
+ </div>
+ <div class="grid" id="mainChart">
+  <section class="panel chartbox">
+   <div id="legend" class="legend" aria-live="polite"></div>
+   <div id="plot"></div>
+   <p class="chartnote" id="caption"></p>
+  </section>
+  <aside class="panel" id="side"></aside>
+ </div>
+ <div id="tables"></div>
+ <footer>Источник по описанию архива — отчётность Take-Two Interactive Software в SEC EDGAR. Составитель набора — John Khan, CC0 1.0.
+ <br>Цифры и даты взяты из загруженных CSV. Сверка с внешними источниками не проводилась.</footer>
+</main>
+<dialog id="method" aria-labelledby="method-title">
+ <div class="titleline"><h2 id="method-title">Как читать отчёт</h2><button id="close">Закрыть</button></div>
+ <p id="summary"></p>
+ <h3>Игры и серии</h3>
+ <p>Поставки показывают, сколько копий передали продавцам с начала продаж. Каждая точка относится к дате публикации. Подписи «более», «почти» и «около» сохранены. Для графика взято указанное в источнике пороговое значение. Складывать точки между собой или с итогом серии нельзя.</p>
+ <h3>Финансы компании</h3>
+ <p>Финансовый год завершается 31 марта. Для каждого показателя и интервала использована запись с отметкой selected_for_chart_derived = true из последней публикации. В отчёте отдельно показаны кварталы, полные годы, первые 6 и 9 месяцев года и остатки на дату.</p>
+ <p id="unknown"></p>
+ <p>Изменение год к году рассчитано относительно периода с теми же датами годом ранее. Процент равен разнице, делённой на прошлогоднее значение и умноженной на 100. Для нулевой или отрицательной базы дана только разница. Пропуски не заменяются нулями.</p>
+ <p>Net Bookings отражает объём реализации продуктов и услуг всей компании с учётом её методики. Выручка признаётся по правилам бухгалтерского учёта. Эти показатели могут различаться.</p>
+ <h3>Интервалы и выгрузка</h3>
+ <p>Интервал отсчитывается от последней даты выбранного ряда. В расчёт годового изменения может входить более ранняя запись. Кнопка CSV выгружает все строки выбранного раздела с учётом фильтров, включая другие страницы таблицы. Суммы в файле указаны в долларах, тиражи в копиях.</p>
+</dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+__SCRIPT__
+</script>
+</body>
+</html>
